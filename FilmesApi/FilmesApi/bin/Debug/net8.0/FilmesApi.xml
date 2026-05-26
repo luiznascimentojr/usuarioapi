@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>FilmesApi</name>
+    </assembly>
+    <members>
+        <member name="T:FilmesApi.Controllers.FilmeController">
+            <summary>
+            Controller responsável pelo gerenciamento de filmes.
+            </summary>
+        </member>
+        <member name="M:FilmesApi.Controllers.FilmeController.#ctor(FilmesApi.Data.FilmeContext,AutoMapper.IMapper)">
+            <summary>
+            Construtor do controller de filmes.
+            </summary>
+            <param name="context">Contexto do banco de dados.</param>
+            <param name="mapper">Serviço de mapeamento AutoMapper.</param>
+        </member>
+        <member name="M:FilmesApi.Controllers.FilmeController.AdicionarFilme(FilmesApi.Data.Dtos.CreateFilmeDTO)">
+            <summary>
+            Adiciona um novo filme.
+            </summary>
+            <param name="filmeDto">Dados do filme a ser cadastrado.</param>
+            <returns>Retorna o filme criado.</returns>
+            <response code="201">Filme criado com sucesso.</response>
+            <response code="400">Dados inválidos.</response>
+        </member>
+        <member name="M:FilmesApi.Controllers.FilmeController.RecuperaFilmes(System.Int32,System.Int32)">
+            <summary>
+            Recupera uma lista de filmes com paginação.
+            </summary>
+            <param name="skip">Quantidade de registros a serem ignorados.</param>
+            <param name="take">Quantidade de registros a serem retornados.</param>
+            <returns>Lista de filmes cadastrados.</returns>
+            <response code="200">Lista retornada com sucesso.</response>
+        </member>
+        <member name="M:FilmesApi.Controllers.FilmeController.RecuperaFilmePorId(System.Int32)">
+            <summary>
+            Recupera um filme pelo ID.
+            </summary>
+            <param name="id">ID do filme.</param>
+            <returns>Filme encontrado.</returns>
+            <response code="200">Filme encontrado com sucesso.</response>
+            <response code="404">Filme não encontrado.</response>
+        </member>
+        <member name="M:FilmesApi.Controllers.FilmeController.AtualizarFilme(System.Int32,FilmesApi.Data.Dtos.UpdateFilmeDto)">
+            <summary>
+            Atualiza completamente um filme.
+            </summary>
+            <param name="id">ID do filme.</param>
+            <param name="filmeDto">Dados atualizados do filme.</param>
+            <returns>Sem conteúdo.</returns>
+            <response code="204">Filme atualizado com sucesso.</response>
+            <response code="404">Filme não encontrado.</response>
+            <response code="400">Dados inválidos.</response>
+        </member>
+        <member name="M:FilmesApi.Controllers.FilmeController.AtualizarFilmeParcial(System.Int32,Microsoft.AspNetCore.JsonPatch.JsonPatchDocument{FilmesApi.Data.Dtos.UpdateFilmeDto})">
+            <summary>
+            Atualiza parcialmente um filme.
+            </summary>
+            <param name="id">ID do filme.</param>
+            <param name="patch">Objeto JsonPatch com as alterações.</param>
+            <returns>Sem conteúdo.</returns>
+            <response code="204">Filme atualizado parcialmente com sucesso.</response>
+            <response code="400">Alterações inválidas.</response>
+            <response code="404">Filme não encontrado.</response>
+        </member>
+        <member name="M:FilmesApi.Controllers.FilmeController.DeletaFilme(System.Int32)">
+            <summary>
+            Remove um filme pelo ID.
+            </summary>
+            <param name="id">ID do filme.</param>
+            <returns>Sem conteúdo.</returns>
+            <response code="204">Filme removido com sucesso.</response>
+            <response code="404">Filme não encontrado.</response>
+        </member>
+        <member name="T:FilmesApi.Migrations.CriandoTabelaDeFime">
+            <inheritdoc />
+        </member>
+        <member name="M:FilmesApi.Migrations.CriandoTabelaDeFime.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:FilmesApi.Migrations.CriandoTabelaDeFime.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:FilmesApi.Migrations.CriandoTabelaDeFime.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>
